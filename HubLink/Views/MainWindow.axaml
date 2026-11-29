@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HubLink.ViewModels"
+        xmlns:local="using:HubLink"
+        x:Class="HubLink.Views.MainWindow" x:DataType="vm:MainViewModel"
+        Title="HubLink" Width="1000" Height="680" MinWidth="760" MinHeight="500">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="HubLink · Branch shipments" FontSize="25" FontWeight="SemiBold"/>
+        <Grid Grid.Row="1" ColumnDefinitions="*,150,Auto" ColumnSpacing="10">
+            <TextBox Text="{Binding ServiceUrl}" PlaceholderText="Full API request URL with {branch}" IsEnabled="{Binding !IsLoading}"/>
+            <TextBox Grid.Column="1" Text="{Binding Branch}" PlaceholderText="Branch ID" IsEnabled="{Binding !IsLoading}"/>
+            <Button Grid.Column="2" Content="Refresh" Command="{Binding RefreshCommand}"/>
+        </Grid>
+        <TextBlock Grid.Row="2" Text="{Binding Feedback}" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="3" Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="Status" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" MinWidth="142"/>
+            <Button Name="ExportButton" Content="Export CSV" Click="ExportClicked" IsEnabled="{Binding !IsLoading}"/>
+        </StackPanel>
+        <Grid Grid.Row="5" RowDefinitions="Auto,*">
+            <Border Padding="10" Background="#25435A">
+                <Grid ColumnDefinitions="1.2*,*,*,*,1.3*" ColumnSpacing="8">
+                    <TextBlock Text="Tracking number" Foreground="White"/><TextBlock Grid.Column="1" Text="Origin" Foreground="White"/>
+                    <TextBlock Grid.Column="2" Text="Destination" Foreground="White"/><TextBlock Grid.Column="3" Text="Status" Foreground="White"/>
+                    <TextBlock Grid.Column="4" Text="Last updated (UTC)" Foreground="White"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1">
+                <ItemsControl ItemsSource="{Binding VisibleShipments}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:Shipment">
+                            <Border Padding="10" BorderBrush="#425261" BorderThickness="0,0,0,1">
+                                <Grid ColumnDefinitions="1.2*,*,*,*,1.3*" ColumnSpacing="8">
+                                    <TextBlock Text="{Binding TrackingNumber}" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Origin}" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Destination}" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Status}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Updated}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+        <TextBlock Grid.Row="6" Text="{Binding ExportFeedback}" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
