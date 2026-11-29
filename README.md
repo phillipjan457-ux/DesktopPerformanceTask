@@ -15,5 +15,5 @@ The summary counts all rows from the last successful refresh. The filter only ch
 
 See [verification](HubLink/VERIFICATION.md) for completed and pending checks.
 
-Pair members: Phillip Jan Lemuel O. Pagasi-an II
+Member: Phillip Jan Lemuel O. Pagasi-an II
 AI assistance contributed to implementation and documentation.
